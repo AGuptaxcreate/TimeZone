@@ -1,0 +1,84 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#6ee7b7;
+  --muted:#9aa6b2;
+  --glass: rgba(255,255,255,0.03);
+  --pad:16px;
+  --radius:12px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg,#071025 0%, #071a2b 60%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  color:#e6eef6;
+  -webkit-font-smoothing:antialiased;
+}
+
+.card{
+  width:760px;
+  max-width:100%;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:var(--radius);
+  padding:24px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+h1{margin:0 0 6px;font-size:20px}
+.small{font-size:13px}
+.muted{color:var(--muted)}
+
+label{display:block;margin-bottom:12px;font-size:13px}
+input, select, button{
+  font:inherit;
+  border-radius:10px;
+  padding:10px 12px;
+  border:1px solid rgba(255,255,255,0.06);
+  background:var(--glass);
+  color:inherit;
+  outline:none;
+  width:100%;
+  box-shadow:none;
+}
+
+.row{display:flex;gap:12px}
+.row label{flex:1}
+
+.actions{margin-top:8px;gap:8px}
+button{
+  cursor:pointer;
+  background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+button#convertBtn{
+  background:linear-gradient(90deg,var(--accent), #38bdf8);
+  color:#042018;
+  font-weight:600;
+  border:none;
+  min-width:120px;
+}
+button#swapBtn, button#nowBtn{
+  min-width:64px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.04);
+}
+
+.result{
+  margin-top:18px;
+  padding:14px;
+  border-radius:10px;
+  background: rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.02);
+}
+
+.hidden{display:none}
+
+.copyRow{display:flex;gap:12px;align-items:center;margin-top:8px}
+.copyRow button{min-width:160px}

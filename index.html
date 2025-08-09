@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Time Zone Converter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1>Time Zone Converter</h1>
+      <p class="muted">Convert a local date/time from one IANA timezone to another (handles DST).</p>
+    </header>
+
+    <form id="tz-form" autocomplete="off">
+      <label>
+        Date & time (wall-clock)
+        <input id="datetime" type="datetime-local" required />
+      </label>
+
+      <div class="row">
+        <label>
+          Source timezone
+          <select id="sourceTz" required></select>
+        </label>
+
+        <label>
+          Target timezone
+          <select id="targetTz" required></select>
+        </label>
+      </div>
+
+      <div class="row actions">
+        <button id="convertBtn" type="submit">Convert</button>
+        <button id="swapBtn" type="button" title="Swap source and target">Swap ↔</button>
+        <button id="nowBtn" type="button" title="Set date/time to now">Now</button>
+      </div>
+    </form>
+
+    <section id="result" class="result hidden">
+      <h2>Result</h2>
+      <p><strong>Source (wall-clock):</strong> <span id="sourceDisplay"></span></p>
+      <p><strong>Converted (target):</strong> <span id="targetDisplay"></span></p>
+      <div class="copyRow">
+        <button id="copyBtn">Copy target ISO</button>
+        <small id="copyMsg" class="muted"></small>
+      </div>
+    </section>
+
+    <footer class="muted small">
+      Uses browser `Intl` API. If your browser doesn't list many time zones, try a modern browser (Chrome, Edge, Firefox 78+, Safari 14+).
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
